@@ -5,9 +5,6 @@ AM_LIBS = $(TLS_LIBS)
 # main target
 lib_LTLIBRARIES = libusual.la
 
-# sources that are not always built
-EXTRA_libusual_la_SOURCES = usual/pgsocket.h usual/pgsocket.c
-
 internal_headers = usual/pgutil_kwlookup.h \
 		   usual/tls/tls_compat.h \
 		   usual/tls/tls_internal.h
@@ -38,49 +35,31 @@ libusual_la_SOURCES = usual/config.h.in \
 	usual/ctype.h \
 	usual/cxalloc.h usual/cxalloc.c \
 	usual/cxextra.h usual/cxextra.c \
-	usual/daemon.h usual/daemon.c \
 	usual/endian.h \
 	usual/err.h usual/err.c \
 	usual/fileutil.h usual/fileutil.c \
-	usual/fnmatch.h usual/fnmatch.c \
 	usual/getopt.h usual/getopt.c \
-	usual/hashing/crc32.h usual/hashing/crc32.c \
-	usual/hashing/lookup3.h usual/hashing/lookup3.c \
-	usual/hashing/memhash.h usual/hashing/memhash.c \
-	usual/hashing/siphash.h usual/hashing/siphash.c \
-	usual/hashing/spooky.h usual/hashing/spooky.c \
-	usual/hashing/xxhash.h usual/hashing/xxhash.c \
 	usual/hashtab-impl.h \
-	usual/heap.h usual/heap.c \
-	usual/json.h usual/json.c \
 	usual/list.h usual/list.c \
 	usual/logging.h usual/logging.c \
 	usual/mbuf.h usual/mbuf.c \
-	usual/mdict.h usual/mdict.c \
 	usual/mempool.h usual/mempool.c \
-	usual/misc.h \
 	usual/netdb.h usual/netdb.c \
 	usual/pgutil.h usual/pgutil.c usual/pgutil_kwlookup.h \
-	usual/psrandom.h usual/psrandom.c \
-	usual/pthread.h usual/pthread.c \
 	usual/regex.h usual/regex.c \
 	usual/safeio.h usual/safeio.c \
-	usual/shlist.h \
 	usual/signal.h usual/signal.c \
 	usual/slab.h usual/slab.c \
 	usual/socket.h usual/socket.c usual/socket_ntop.c usual/socket_pton.c usual/socket_win32.h \
 	usual/statlist.h \
 	usual/string.h usual/string.c \
 	usual/strpool.h usual/strpool.c \
-	usual/talloc.h usual/talloc.c \
 	usual/time.h usual/time.c \
 	usual/tls/tls.h usual/tls/tls.c usual/tls/tls_internal.h \
 	usual/tls/tls_compat.h usual/tls/tls_compat.c usual/tls/tls_peer.c \
 	usual/tls/tls_client.c usual/tls/tls_config.c usual/tls/tls_ocsp.c \
 	usual/tls/tls_server.c usual/tls/tls_util.c usual/tls/tls_verify.c \
-	usual/tls/tls_cert.h usual/tls/tls_cert.c usual/tls/tls_conninfo.c \
-	usual/utf8.h usual/utf8.c \
-	usual/wchar.h usual/wchar.c
+	usual/tls/tls_cert.h usual/tls/tls_cert.c usual/tls/tls_conninfo.c
 
 # we want to filter headers, so cannot use usual install method via _HEADERS
 USUAL_HEADERS = $(filter-out $(internal_headers), \
@@ -121,7 +100,6 @@ include build.mk
 # filter headers when installing
 install-local:
 	@$(MKDIR_P) $(DESTDIR)$(includedir)/usual
-	@$(MKDIR_P) $(DESTDIR)$(includedir)/usual/hashing
 	@$(MKDIR_P) $(DESTDIR)$(includedir)/usual/crypto
 	@$(MKDIR_P) $(DESTDIR)$(includedir)/usual/tls
 	@for hdr in $(USUAL_HEADERS); do \

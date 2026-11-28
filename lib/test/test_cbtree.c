@@ -1,7 +1,6 @@
 #include <usual/cbtree.h>
 
 #include <usual/string.h>
-#include <usual/psrandom.h>
 
 #include "test_common.h"
 
@@ -115,7 +114,7 @@ end:
 
 static int get_next(bool with_stat, bool added[])
 {
-	int r = pseudo_random_range(RSIZE);
+	int r = rand() % RSIZE;
 	int i = r;
 	while (1) {
 		if (added[i] == with_stat)
@@ -141,7 +140,7 @@ static void test_cbtree_random(void *p)
 	tree = cbtree_create(my_getkey, my_node_free, NULL, NULL);
 
 	while (total < 20000) {
-		int r = pseudo_random_range(16);
+		int r = rand() % 16;
 		if (prefer_remove)
 			op = r > 5;
 		else

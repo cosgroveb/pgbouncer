@@ -16,27 +16,17 @@ regtest_system_SOURCES = \
 	test_cxalloc.c \
 	test_endian.c \
 	test_fileutil.c \
-	test_fnmatch.c \
 	test_getopt.c \
-	test_hashing.c \
 	test_hashtab.c \
-	test_heap.c \
-	test_json.c \
 	test_list.c \
-	test_mdict.c \
 	test_netdb.c \
 	test_pgutil.c \
-	test_psrandom.c \
 	test_regex.c \
-	test_shlist.c \
 	test_socket.c \
 	test_string.c \
 	test_strpool.c \
-	test_talloc.c \
 	test_time.c \
 	test_tls.c \
-	test_utf8.c \
-	test_wchar.c \
 	\
 	test_common.c test_common.h \
 	tinytest.c tinytest.h tinytest_macros.h

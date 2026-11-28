@@ -2,10 +2,7 @@
 
 #include <locale.h>
 
-#include <usual/time.h>
-#include <usual/psrandom.h>
-
-unsigned long long test_seed1, test_seed2;
+#include <usual/crypto/csrandom.h>
 
 struct testgroup_t groups[] = {
 	{ "aatree/", aatree_tests },
@@ -18,27 +15,17 @@ struct testgroup_t groups[] = {
 	{ "cxalloc/", cxalloc_tests },
 	{ "endian/", endian_tests },
 	{ "fileutil/", fileutil_tests },
-	{ "fnmatch/", fnmatch_tests },
 	{ "getopt/", getopt_tests },
-	{ "hashing/", hashing_tests },
 	{ "hashtab/", hashtab_tests },
-	{ "heap/", heap_tests },
-	{ "json/", json_tests },
 	{ "list/", list_tests },
-	{ "mdict/", mdict_tests },
 	{ "netdb/", netdb_tests },
 	{ "pgutil/", pgutil_tests },
-	{ "psrandom/", psrandom_tests },
 	{ "regex/", regex_tests },
-	{ "shlist/", shlist_tests },
 	{ "socket/", socket_tests },
 	{ "string/", string_tests },
 	{ "strpool/", strpool_tests },
-	{ "talloc/", talloc_tests },
 	{ "time/", time_tests },
 	{ "tls/", tls_tests },
-	{ "utf8/", utf8_tests },
-	{ "wchar/", wchar_tests },
 	END_OF_GROUPS
 };
 
@@ -52,13 +39,13 @@ const char *tdata(const char *fn)
 
 int main(int argc, const char *argv[])
 {
+	unsigned int seed = csrandom();
+
 	if (getenv("USE_LOCALE"))
 		setlocale(LC_ALL, "");
 
-	test_seed1 = pseudo_random();
-	test_seed2 = pseudo_random();
-	pseudo_random_seed(test_seed1, test_seed2);
-	printf("inital seed: %" PRIu64 " %" PRIu64 "\n", (uint64_t)test_seed1, (uint64_t)test_seed2);
+	srand(seed);
+	printf("initial seed: %u\n", seed);
 
 	return tinytest_main(argc, argv, groups);
 }

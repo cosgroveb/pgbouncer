@@ -1,5 +1,4 @@
 #include <usual/aatree.h>
-#include <usual/psrandom.h>
 #include <usual/time.h>
 
 #include <string.h>
@@ -158,7 +157,7 @@ end:
 
 static int get_next(bool with_stat, bool added[])
 {
-	int r = pseudo_random_range(RSIZE);
+	int r = rand() % RSIZE;
 	int i = r;
 	while (1) {
 		if (added[i] == with_stat)
@@ -183,7 +182,7 @@ static void test_aatree_random(void *p)
 
 	aatree_init(tree, my_node_cmp, my_node_free);
 	while (total < 20000) {
-		int r = pseudo_random_range(16);
+		int r = rand() % 16;
 		if (prefer_remove)
 			op = r > 5;
 		else

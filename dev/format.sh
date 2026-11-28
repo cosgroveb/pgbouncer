@@ -31,8 +31,8 @@ UNCRUSTIFY=./uncrustify
 # with the UNCRUSTIFY_FILES list that the Makefile used.
 uncrustify_globs='
 	include/*.h src/*.c test/*.c
-	lib/test/*.c lib/usual/*.c lib/usual/crypto/*.c lib/usual/hashing/*.c lib/usual/tls/*.c
-	lib/test/*.h lib/usual/*.h lib/usual/crypto/*.h lib/usual/hashing/*.h lib/usual/tls/*.h
+	lib/test/*.c lib/usual/*.c lib/usual/crypto/*.c lib/usual/tls/*.c
+	lib/test/*.h lib/usual/*.h lib/usual/crypto/*.h lib/usual/tls/*.h
 '
 
 # Build the pinned uncrustify unless the cached binary is already present.
