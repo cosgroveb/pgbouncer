@@ -1,4 +1,5 @@
 import re
+import socket
 import time
 
 import psycopg
@@ -90,6 +91,37 @@ def test_login_error_reported_when_round_ends_on_unreachable_host(bouncer, pg):
     ):
         bouncer.test(dbname="hostlist_login_error_first", connect_timeout=10)
     assert time.monotonic() - start < 5
+
+
+def test_stalled_host_is_not_retried_first_after_failed_round(bouncer, pg):
+    # 127.0.0.4 accepts connections but never answers, like a server that
+    # hangs during a failover. The first round fails: 127.0.0.1 rejects the
+    # login and 127.0.0.4 hits server_connect_timeout. Once 127.0.0.1
+    # accepts logins again, the next round should start there. Starting at
+    # the host that just timed out costs a second server_connect_timeout
+    # before the pool reaches the good host.
+    bouncer.admin("set server_connect_timeout=2")
+    bouncer.admin("set server_login_retry=1")
+    with socket.socket() as stall:
+        stall.bind(("127.0.0.4", pg.port))
+        stall.listen(16)
+
+        with pg.hba_path.open() as f:
+            hba = f.read()
+        reject_login_from(pg, "127.0.0.1/32")
+        with (
+            bouncer.log_contains(r"127.0.0.4:\d+ closing because: connect timeout", 1),
+            pytest.raises(
+                psycopg.OperationalError, match=r"pg_hba.conf rejects connection"
+            ),
+        ):
+            bouncer.test(dbname="hostlist_stall_second", connect_timeout=10)
+
+        with pg.hba_path.open("w") as f:
+            f.write(hba)
+        pg.reload()
+        with bouncer.log_contains(r"127.0.0.4:\d+ new connection to server", 0):
+            bouncer.test(dbname="hostlist_stall_second", connect_timeout=10)
 
 
 def test_all_hosts_bad_triggers_login_retry_backoff(bouncer):
