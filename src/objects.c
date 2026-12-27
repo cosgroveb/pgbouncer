@@ -2185,6 +2185,11 @@ void launch_new_connection(PgPool *pool, bool evict_if_needed)
 				  (cf_server_login_retry - (now - pool->last_connect_time)) / USEC);
 			return;
 		}
+
+		/* Don't start the next round with the host that just failed. */
+		if (pool->db->load_balance_hosts == LOAD_BALANCE_HOSTS_DISABLE && pool->failed_candidate_count > 1)
+			pool->rrcounter++;
+
 		/*
 		 * The wait is over, so start a fresh round over all candidates.
 		 * If last_connect_failed stayed set, every failure in this round
